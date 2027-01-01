@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioOpt Atlas — Illustrated Encyclopedia &amp; Simulation Lab of Bio-Inspired Optimization</title>
+  <meta name="description" content="Illustrated wiki, mathematical operator analysis, and interactive 2D benchmark laboratory for bio-inspired optimization algorithms: recent 2024–2026 methods and classic insect-inspired algorithms." />
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">BA</span>
+        <span><strong>BioOpt Atlas</strong> <small>2007–2026</small></span>
+      </a>
+      <nav class="site-nav">
+        <a href="#families">Biological Families</a>
+        <a href="#catalog">Encyclopedia</a>
+        <a href="#simulation-lab">Simulation Lab</a>
+        <a href="#hd-benchmark">HD Benchmark</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#perf">Metrics</a>
+        <a href="#multiobjective">Multi-objective</a>
+        <a href="#operator-matrix">Operator Matrix</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-outline-sm" id="downloadBibBtn">↓ BibTeX</button>
+        <button type="button" class="btn-outline-sm" id="downloadJsonBtn">↓ JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">ILLUSTRATED SCIENTIFIC ENCYCLOPEDIA · RECENT &amp; CLASSIC LITERATURE</div>
+          <h1>Bio-Inspired Optimization, Illustrated &amp; Executable.</h1>
+          <p class="hero-lead">
+            Explore 56 optimization algorithms—32 published in 2024–2026 and 24 classic insect-, spider-, bird-, bat- and plant-inspired methods—complete with painted naturalist plates, three-panel mechanism figures, verified DOI citations, operator fingerprints, and an interactive head-to-head benchmark laboratory in 2D and up to 50 dimensions.
+          </p>
+          <div class="hero-cta">
+            <a href="#simulation-lab" class="btn-primary">Open Simulation Lab →</a>
+            <a href="#catalog" class="btn-outline">Browse 56 Algorithms</a>
+          </div>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-card"><strong>38</strong><span>Verified references (2007–2026)</span></div>
+          <div class="metric-card"><strong>76</strong><span>Naturalist plates &amp; mechanism figures</span></div>
+          <div class="metric-card"><strong>65</strong><span>Executable optimizers (63 + 2 baselines)</span></div>
+          <div class="metric-card"><strong>10</strong><span>N-D benchmark functions, D = 10–50</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Illustrated Biological Families -->
+    <section id="families" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Browse by Biological Inspiration</h2>
+          <p>Click any biological family to filter the encyclopedia below and trace natural ethology to mathematical search operators.</p>
+        </div>
+        <div id="familyGrid" class="family-grid"></div>
+      </div>
+    </section>
+
+    <!-- Searchable & Filterable Encyclopedia -->
+    <section id="catalog" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Algorithm Encyclopedia</h2>
+          <p id="catalogCount">Loading catalog…</p>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="searchInput" placeholder="Search name, species, author, journal, or operator…" />
+          <select id="filterYear" aria-label="Filter by Year">
+            <option value="all">All years</option>
+            <option value="recent">Recent (2024–2026)</option>
+            <option value="classic">Classic (≤ 2023)</option>
+          </select>
+          <select id="filterFamily" aria-label="Filter by Family">
+            <option value="all">All Biological Families</option>
+          </select>
+          <select id="filterStatus" aria-label="Filter by Status">
+            <option value="all">Originals &amp; Variants</option>
+            <option value="Original">Original Only</option>
+            <option value="Enhanced Variant">Enhanced Variants</option>
+          </select>
+          <select id="filterOperator" aria-label="Filter by Mathematical Operator">
+            <option value="all">All Math Operators</option>
+          </select>
+          <label class="toggle-check"><input type="checkbox" id="filterSimOnly" /> Live in Lab</label>
+          <button type="button" class="btn-outline-sm" id="resetFiltersBtn">Reset</button>
+        </div>
+
+        <div id="catalogGrid" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- Optimization Simulation Lab -->
+    <section id="simulation-lab" class="section lab-section">
+      <div class="container lab-container">
+        <div class="lab-head">
+          <div>
+            <div class="eyebrow eyebrow-light">INTERACTIVE 2D BENCHMARK &amp; DIAGNOSTIC LABORATORY</div>
+            <h2>Optimization Simulation Lab</h2>
+            <p>Seeded, real update equations running side-by-side on the same landscape. Scrub through every iteration, orbit the fitness surface in 3D, read the exploration/exploitation balance, and settle comparisons with a matched-seed Monte-Carlo benchmark and a Wilcoxon signed-rank test.</p>
+          </div>
+          <div class="lab-head-actions">
+            <div class="seg" id="labModeSeg" role="group" aria-label="Comparison mode">
+              <button type="button" data-mode="single">Single</button>
+              <button type="button" data-mode="compare" class="active">Head-to-head</button>
+            </div>
+            <div class="seg" id="labViewSeg" role="group" aria-label="View">
+              <button type="button" data-view="2d" class="active">2D map</button>
+              <button type="button" data-view="3d">3D surface</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-shell">
+          <aside class="lab-side" aria-label="Lab controls">
+            <div class="side-group">
+              <h4>Optimizers</h4>
+              <label class="fld"><span><i class="sw sw-a"></i>Algorithm A</span><select id="labAlgoA"></select></label>
+              <label class="fld" id="labAlgoBWrap"><span><i class="sw sw-b"></i>Algorithm B</span><select id="labAlgoB"></select></label>
+              <div id="labAlgoInfo" class="algo-info"></div>
+            </div>
+            <div class="side-group">
+              <h4>Landscape</h4>
+              <label class="fld"><span>Benchmark function</span><select id="labBench"></select></label>
+              <label class="fld"><span>Colour map</span>
+                <select id="labCmap">
+                  <option value="viridis">Viridis</option>
+                  <option value="magma">Magma</option>
+                  <option value="cividis">Cividis</option>
+                  <option value="oceanic">Oceanic</option>
+                  <option value="terrain">Terrain</option>
+                </select>
+              </label>
+              <label class="switch"><input type="checkbox" id="labShiftOpt" /><i></i><span>Shift optimum off-origin <small>(centre-bias test)</small></span></label>
+              <p id="labBenchDesc" class="bench-desc"></p>
+            </div>
+            <div class="side-group">
+              <h4>Budget &amp; seed</h4>
+              <div class="fld"><span>Fairness criterion</span>
+                <div class="seg seg-full" id="labBudgetSeg" role="group" aria-label="Budget mode">
+                  <button type="button" data-budget="fe" class="active">Equal evaluations</button>
+                  <button type="button" data-budget="iter">Equal iterations</button>
+                </div>
+              </div>
+              <label class="rng"><span>Population N <b id="labPopVal">30</b></span><input type="range" id="labPop" min="10" max="80" step="2" value="30" /></label>
+              <label class="rng"><span>Iterations T <small>(budget = N × T)</small> <b id="labMaxIterVal">120</b></span><input type="range" id="labMaxIter" min="40" max="300" step="10" value="120" /></label>
+              <p id="labBudgetNote" class="bench-desc budget-note"></p>
+              <div class="fld"><span>PRNG seed</span>
+                <div class="seed-row"><input type="number" id="labSeed" value="42" aria-label="PRNG seed" /><button type="button" id="labRandSeed" title="Random seed" aria-label="Random seed">⟳</button></div>
+              </div>
+            </div>
+            <div class="side-group">
+              <h4>Operator tuning</h4>
+              <label class="rng"><span>Step scale <b id="labStepScaleVal">1.00×</b></span><input type="range" id="labStepScale" min="0.4" max="1.8" step="0.05" value="1.0" /></label>
+              <label class="rng"><span>Escape rate <b id="labEscapeRateVal">20%</b></span><input type="range" id="labEscapeRate" min="0.05" max="0.6" step="0.05" value="0.2" /></label>
+            </div>
+            <div class="side-group">
+              <h4>Overlays</h4>
+              <div class="chk-grid">
+                <label class="chk"><input type="checkbox" id="ovTrails" checked /><span>Trails</span></label>
+                <label class="chk"><input type="checkbox" id="ovBestPath" checked /><span>Best path</span></label>
+                <label class="chk"><input type="checkbox" id="ovContours" checked /><span>Contours</span></label>
+                <label class="chk"><input type="checkbox" id="ovHillshade" checked /><span>Hill-shade</span></label>
+                <label class="chk"><input type="checkbox" id="ovPhase" checked /><span>Phase colours</span></label>
+                <label class="chk"><input type="checkbox" id="ovCentroid" checked /><span>Centroid</span></label>
+                <label class="chk"><input type="checkbox" id="ovVectors" /><span>Leader vectors</span></label>
+                <label class="chk"><input type="checkbox" id="ovFootprint" /><span>Footprint</span></label>
+              </div>
+            </div>
+            <div class="side-group kbd-group">
+              <h4>Shortcuts</h4>
+              <p><kbd>Space</kbd> run / pause · <kbd>→</kbd> step · <kbd>←</kbd> back · <kbd>R</kbd> reset · <kbd>V</kbd> 2D / 3D</p>
+            </div>
+          </aside>
+
+          <div class="lab-main">
+            <div class="lab-transport">
+              <div class="tp-btns">
+                <button type="button" id="labPlayBtn" class="tp-primary"><span class="ico">▶</span> Run</button>
+                <button type="button" id="labStepBtn" class="tp-btn" title="Advance one iteration">+1</button>
+                <button type="button" id="labStep10Btn" class="tp-btn" title="Advance ten iterations">+10</button>
+                <button type="button" id="labResetBtn" class="tp-btn" title="Reset to t = 0">↺ Reset</button>
+              </div>
+              <div class="tp-timeline">
+                <div class="tp-meta"><span id="labIterLabel">t = 0</span><button type="button" id="labLiveBtn" class="live-btn is-hidden">● Return to live</button></div>
+                <div class="tp-track"><div class="tp-progress"><i id="labProgressFill"></i></div><input type="range" id="labScrub" min="0" max="120" value="0" aria-label="Replay iteration" /></div>
+              </div>
+              <label class="rng tp-speed"><span>Speed <b id="labSpeedVal">20 it/s</b></span><input type="range" id="labSpeed" min="2" max="60" value="20" /></label>
+              <div class="tp-export">
+                <button type="button" id="labSnapBtn" class="tp-btn" title="Download a PNG figure of the stage">PNG</button>
+                <button type="button" id="labExportCsv" class="tp-btn">CSV</button>
+                <button type="button" id="labExportJson" class="tp-btn">JSON</button>
+              </div>
+            </div>
+
+            <div class="stage-legend">
+              <span class="lg"><i style="background:#34d399"></i>Exploring</span>
+              <span class="lg"><i style="background:#fbbf24"></i>Exploiting</span>
+              <span class="lg"><i style="background:#fb7185"></i>Escaping</span>
+              <span class="lg"><i class="lg-star">★</i>Best so far</span>
+              <span class="lg"><i class="lg-ring"></i>True optimum</span>
+              <span class="lg"><i class="lg-dia"></i>Centroid</span>
+              <span class="cbar-wrap"><span>log(1 + f − f*)</span><b id="labCbarMin">0</b><span id="labColorbar" class="cbar"></span><b id="labCbarMax">—</b></span>
+            </div>
+
+            <div id="labStageGrid" class="lab-stage-grid">
+              <div class="stage-card" id="labPanelA">
+                <div class="stage-head"><span class="tag tag-a">A</span><span id="labTitleA" class="stage-title">Algorithm A</span><span id="labBadgeA" class="stage-badge"></span></div>
+                <canvas id="labCanvasA" class="stage-canvas"></canvas>
+                <div id="labStatsA" class="tele-grid"></div>
+              </div>
+              <div class="stage-card" id="labPanelB">
+                <div class="stage-head"><span class="tag tag-b">B</span><span id="labTitleB" class="stage-title">Algorithm B</span><span id="labBadgeB" class="stage-badge"></span></div>
+                <canvas id="labCanvasB" class="stage-canvas"></canvas>
+                <div id="labStatsB" class="tele-grid"></div>
+              </div>
+            </div>
+
+            <div class="charts-grid">
+              <div class="chart-card"><canvas id="chartConvergence"></canvas></div>
+              <div class="chart-card"><canvas id="chartXplXpt"></canvas></div>
+              <div class="chart-card"><canvas id="chartDiversity"></canvas></div>
+            </div>
+
+            <div class="batch-panel">
+              <div class="batch-bar">
+                <div>
+                  <h3>Monte-Carlo benchmark</h3>
+                  <p>Re-runs the current configuration on matched seeds (seed + k·7919) and reports robust statistics.</p>
+                </div>
+                <div class="batch-ctrl">
+                  <label class="fld inline"><span>Trials</span>
+                    <select id="labBatchTrials"><option>10</option><option selected>20</option><option>30</option><option>50</option></select>
+                  </label>
+                  <button type="button" id="labBatchBtn" class="tp-accent">⚡ Run Monte-Carlo benchmark</button>
+                </div>
+              </div>
+              <div id="labBatchProgress" class="batch-progress"><div><i id="labBatchBar"></i></div><span></span></div>
+              <div id="labBatchOutput" class="batch-output" hidden>
+                <div class="batch-charts">
+                  <div class="chart-card"><canvas id="batchConv"></canvas></div>
+                  <div class="chart-card"><canvas id="batchBox"></canvas></div>
+                </div>
+                <div class="table-scroll"><table id="labBatchTable" class="batch-table"></table></div>
+                <p id="labBatchVerdict" class="batch-verdict"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- High-dimensional benchmark -->
+    <section id="hd-benchmark" class="section lab-section hd-section">
+      <div class="container lab-container">
+        <div class="lab-head">
+          <div>
+            <div class="eyebrow eyebrow-light">EQUAL-BUDGET · SHIFTED &amp; ROTATED · D = 10–50</div>
+            <h2>High-Dimensional Benchmark</h2>
+            <p>The same 65 implementations that run in the 2D lab, evaluated on a CEC-style suite of shifted and rotated functions with an exact evaluation budget of <i>k</i> × D per run. Read the bundled reference results or run your own configuration in the browser.</p>
+          </div>
+          <div class="lab-head-actions">
+            <div class="seg" id="hdTabSeg" role="group" aria-label="Benchmark view">
+              <button type="button" data-tab="ref" class="active">Reference results</button>
+              <button type="button" data-tab="live">Run in browser</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hd-panel" id="hdRefPanel">
+          <div class="hd-toolbar">
+            <label class="fld inline"><span>Suite</span><select id="hdRefDim"></select></label>
+            <label class="fld inline"><span>Convergence for</span><select id="hdRefFn"></select></label>
+            <span id="hdRefMeta" class="hd-meta"></span>
+            <button type="button" id="hdRefCsv" class="tp-btn">CSV</button>
+          </div>
+          <div id="hdRefBody"></div>
+        </div>
+
+        <div class="hd-panel" id="hdLivePanel" hidden>
+          <div class="hd-live-grid">
+            <div class="side-group">
+              <h4>Protocol</h4>
+              <label class="fld"><span>Dimension D</span><select id="hdDim"><option>10</option><option>30</option><option>50</option></select></label>
+              <label class="fld"><span>Budget per run</span><select id="hdFactor"><option value="500">500 × D</option><option value="1000" selected>1 000 × D</option><option value="2000">2 000 × D</option><option value="5000">5 000 × D</option><option value="10000">10 000 × D (CEC)</option></select></label>
+              <label class="fld"><span>Independent runs</span><select id="hdRuns"><option>3</option><option selected>5</option><option>10</option><option>20</option><option>30</option></select></label>
+              <label class="fld"><span>Population N</span><select id="hdPop"><option>20</option><option selected>30</option><option>50</option></select></label>
+              <label class="switch"><input type="checkbox" id="hdRotate" checked /><i></i><span>Shifted &amp; rotated</span></label>
+            </div>
+            <div class="side-group">
+              <h4>Functions</h4>
+              <div class="chk-grid" id="hdFnList"></div>
+            </div>
+            <div class="side-group hd-algos">
+              <h4>Optimizers <span class="hd-presets"><button type="button" data-preset="all">All</button><button type="button" data-preset="recent">Recent</button><button type="button" data-preset="none">None</button></span></h4>
+              <div class="chk-grid chk-grid-3" id="hdAlgoList"></div>
+            </div>
+          </div>
+          <div class="batch-bar hd-run-bar">
+            <p id="hdEstimate" class="hd-meta"></p>
+            <div class="batch-ctrl">
+              <button type="button" id="hdLiveCsv" class="tp-btn" disabled>CSV</button>
+              <button type="button" id="hdRunBtn" class="tp-accent">⚡ Run high-dimensional benchmark</button>
+            </div>
+          </div>
+          <div id="hdProgress" class="batch-progress"><div><i id="hdBar"></i></div><span></span></div>
+          <div class="hd-toolbar" id="hdLiveFnWrap" hidden><label class="fld inline"><span>Convergence for</span><select id="hdLiveFn"></select></label></div>
+          <div id="hdLiveBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Analytics -->
+    <section id="analytics" class="section lab-section an-section">
+      <div class="container lab-container">
+        <div class="lab-head">
+          <div>
+            <div class="eyebrow eyebrow-light">STATISTICS · DIAGNOSTICS · TRADE-OFFS</div>
+            <h2>Performance Analytics</h2>
+            <p>Eight complementary views of the reference benchmark: a significance-aware ranking, run-to-run distributions, multi-metric profiles, a pattern comparison against the best achievable result, the exploration–exploitation balance, accuracy–cost and accuracy–consistency trade-offs, and how two internal hyperparameters change the outcome. Each view is computed in the browser from the bundled data and explained underneath.</p>
+          </div>
+        </div>
+
+        <div class="an-controls">
+          <div class="an-ctrl-row">
+            <label class="fld inline"><span>Problems</span><select id="anScope"></select></label>
+            <span class="an-presets" id="anPresets">Select:
+              <button type="button" data-preset="top10">Top 10</button><button type="button" data-preset="recent">Recent 2024–26</button><button type="button" data-preset="classic">Classic + baselines</button><button type="button" data-preset="all">All 65</button>
+            </span>
+            <span id="anSelNote" class="hd-meta"></span>
+          </div>
+          <div class="an-chips" id="anAlgoChips"></div>
+          <p id="anMeta" class="hd-meta"></p>
+        </div>
+
+        <div id="anBody" class="an-grid">
+          <article class="an-card an-wide">
+            <header><h3>Critical-difference diagram <small>Friedman + Nemenyi post-hoc test, α = 0.05</small></h3></header>
+            <canvas id="anCD"></canvas>
+            <details class="an-how" open><summary>How to read it</summary>
+              <p>Each algorithm is ranked on every problem (1 = lowest mean final error) and the ranks are averaged; the axis shows these mean ranks, best on the left. The Friedman test first checks whether the ranks differ more than chance would allow. If they do, the Nemenyi test says that two algorithms perform significantly differently when their mean ranks differ by at least the critical difference CD = q<sub>α</sub>·√(k(k+1)/(6N)), where k is the number of algorithms and N the number of problems. Thick orange bars join groups whose spread is below CD — members of one group cannot be told apart statistically. With many algorithms and few problems the CD becomes large, so pooling both dimensions or selecting fewer algorithms gives sharper conclusions (Demšar, 2006).</p>
+            </details>
+            <p class="an-read" id="anCDRead"></p>
+          </article>
+
+          <article class="an-card an-wide">
+            <header>
+              <h3>Box-and-whisker plots <small>final error over independent runs</small></h3>
+              <div class="an-tools"><label class="fld inline"><span>Function</span><select id="anFn"></select></label><label class="fld inline"><span>Dimension</span><select id="anFnD"></select></label></div>
+            </header>
+            <canvas id="anBox"></canvas>
+            <details class="an-how" open><summary>How to read it</summary>
+              <p>Each row summarises the final errors of one algorithm over the independent seeded runs on the chosen function, on a logarithmic axis. The white tick is the median; the box spans the interquartile range (25th–75th percentile, the middle half of the runs); whiskers extend to the most extreme runs within 1.5 × IQR of the box; ringed dots beyond them are outliers. Individual runs are shown as small dots. Rows are sorted by median, so the top rows are the most accurate; a short box means the algorithm gives the same result from seed to seed, a long box or outliers mean its result depends on luck.</p>
+            </details>
+            <p class="an-read" id="anBoxRead"></p>
+          </article>
+
+          <article class="an-card">
+            <header>
+              <h3>Error histogram <small>distribution of final errors</small></h3>
+              <div class="an-tools"><div class="seg" id="anHistMode"><button type="button" data-mode="fn" class="active">Selected function</button><button type="button" data-mode="all">All problems (normalised)</button></div></div>
+            </header>
+            <canvas id="anHist"></canvas>
+            <div class="hd-legend" id="anHistLegend"></div>
+            <details class="an-how"><summary>How to read it</summary>
+              <p>The grey bars show the share of all final errors, pooled over the selected algorithms, falling in each bin; coloured outlines show four individual algorithms (best, two middle and worst by median). In “All problems” mode each problem's errors are rescaled so that 0 is the best run of any algorithm and 1 the worst, which makes problems with very different error scales comparable. A distribution concentrated on the left means problems are solved reliably; two separate humps usually mean some runs reach the optimum and others stall in a local basin.</p>
+            </details>
+            <p class="an-read" id="anHistRead"></p>
+          </article>
+
+          <article class="an-card">
+            <header>
+              <h3>Radar chart <small>normalised multi-metric profile</small></h3>
+              <div class="an-tools"><label class="fld inline"><span>Show</span><select id="anRadarN"><option value="3">top 3</option><option value="4">top 4</option><option value="6" selected>top 6</option><option value="8">top 8</option></select></label></div>
+            </header>
+            <canvas id="anRadar"></canvas>
+            <div class="hd-legend" id="anRadarLegend"></div>
+            <details class="an-how"><summary>How to read it</summary>
+              <p>Five axes: Best, Mean and Worst final error over the runs, the standard deviation (SD) of the final error, and wall-clock runtime per run. For each problem, each metric is put on a log scale and min–max normalised over all optimizers, then inverted so that 1 (the outer ring) is the best value of any optimizer and 0 the worst; the scores are averaged over the selected problems. A large, round polygon indicates an all-round strong algorithm; dents show specific weaknesses. The percentage in the legend is the polygon's area relative to the full pentagon.</p>
+            </details>
+            <p class="an-read" id="anRadarRead"></p>
+          </article>
+
+          <article class="an-card">
+            <header><h3>Taylor diagram <small>pattern agreement with the virtual best solver</small></h3></header>
+            <canvas id="anTaylor"></canvas>
+            <div id="anTaylorTable"></div>
+            <details class="an-how"><summary>How to read it</summary>
+              <p>Taylor diagrams summarise how well a set of model outputs matches a reference using three related statistics in one polar plot (Taylor, 2001). Here the “output” of an algorithm is its vector of median log₁₀ errors across the selected problems, and the reference is the virtual best solver: the lowest median error reached by any optimizer on each problem. The angle gives the Pearson correlation r between the two profiles, the distance from the origin gives the standard deviation of the algorithm's profile relative to the reference's, and the distance to the orange reference point equals the centred root-mean-square difference (green arcs). An algorithm close to the reference point finds the same problems easy and hard as the best solvers, with the same spread. Because centred statistics remove the mean, an algorithm can sit near the reference yet be uniformly worse — the bias column in the table gives that mean gap in decades of error.</p>
+            </details>
+            <p class="an-read" id="anTaylorRead"></p>
+          </article>
+
+          <article class="an-card">
+            <header>
+              <h3>Exploration vs exploitation <small>XPL% / XPT% from population diversity</small></h3>
+              <div class="an-tools"><label class="fld inline"><span>Algorithm</span><select id="anXplAlgo"></select></label></div>
+            </header>
+            <canvas id="anXplArea"></canvas>
+            <canvas id="anXplBars" class="an-click"></canvas>
+            <details class="an-how"><summary>How to read it</summary>
+              <p>At every iteration the dimension-wise diversity of the population is measured as the mean absolute distance of each coordinate from that coordinate's median (Hussain et al., 2019). Exploration is XPL% = 100·Div / Div<sub>max</sub> and exploitation XPT% = 100 − XPL%, where Div<sub>max</sub> is the largest diversity seen in the run (Morales-Castañeda et al., 2020). The area chart shows the balance over the evaluation budget for the chosen algorithm, averaged over runs and problems; the bars give the time-averaged ratio for every selected algorithm (click a bar to inspect it). There is no universally best ratio: a rapid collapse to pure exploitation suggests premature convergence, while exploration that never decreases means the population never settles on a solution.</p>
+            </details>
+            <p class="an-read" id="anXplRead"></p>
+          </article>
+
+          <article class="an-card an-wide">
+            <header>
+              <h3>Pareto front <small>accuracy against cost or consistency</small></h3>
+              <div class="an-tools"><div class="seg" id="anParetoMode"><button type="button" data-mode="cost" class="active">Rank vs runtime</button><button type="button" data-mode="robust">Rank vs run-to-run SD</button></div></div>
+            </header>
+            <canvas id="anPareto"></canvas>
+            <details class="an-how"><summary>How to read it</summary>
+              <p>Each point is one algorithm. The vertical axis is its mean Friedman rank among the selected algorithms (lower is better). The horizontal axis is either the median wall-clock time per run or the mean standard deviation of log₁₀ error across seeds (both lower is better). An algorithm is Pareto-optimal when no other algorithm is at least as good on both axes and strictly better on one; these points are joined by the green staircase, and the shaded area is the region they dominate. Choosing among Pareto-optimal algorithms is a genuine trade-off; algorithms inside the shaded area are beaten on both counts by some front member.</p>
+            </details>
+            <p class="an-read" id="anParetoRead"></p>
+          </article>
+
+          <article class="an-card an-wide">
+            <header>
+              <h3>Parameter sensitivity surfaces <small>median final error over a hyperparameter grid</small></h3>
+              <div class="an-tools">
+                <label class="fld inline"><span>Algorithm</span><select id="anSensAlgo"></select></label>
+                <label class="fld inline"><span>Function</span><select id="anSensFn"></select></label>
+                <div class="seg" id="anSensView"><button type="button" data-view="contour" class="active">Contour map</button><button type="button" data-view="surface">3D surface</button></div>
+              </div>
+            </header>
+            <canvas id="anSens" class="an-drag"></canvas>
+            <details class="an-how" open><summary>How to read it</summary>
+              <p>Two internal hyperparameters of the chosen algorithm are varied over a grid while everything else is held fixed (equal evaluation budget, shifted and rotated problem, the same seeds in every cell). Colour, and height in the 3D view, give the median log₁₀ final error over the runs in each cell — darker purple is worse, yellow is better. White iso-lines join settings with equal error. The white star marks the engine's default setting and the red ring the best cell on the grid. A broad flat valley means the algorithm is insensitive to these parameters; a narrow trough or a steep wall means it needs careful tuning, and the direction of steepest change tells you which parameter matters more. The sweeps cover PSO (inertia w, acceleration c), DE (scale factor F, crossover rate CR), ABC (abandonment limit, colony size), FA (absorption γ, random-walk α₀) and BWO (cannibalism rate, mutation rate).</p>
+            </details>
+            <p class="an-read" id="anSensRead"></p>
+          </article>
+        </div>
+        <p class="hd-note an-refs">Methods: J. Demšar, “Statistical comparisons of classifiers over multiple data sets”, <i>J. Mach. Learn. Res.</i> 7 (2006) 1–30 (<a href="https://jmlr.org/papers/v7/demsar06a.html">jmlr.org</a>) · K. E. Taylor, “Summarizing multiple aspects of model performance in a single diagram”, <i>J. Geophys. Res.</i> 106 (D7) (2001) 7183–7192, <a href="https://doi.org/10.1029/2000JD900719">doi:10.1029/2000JD900719</a> · K. Hussain, M. N. Mohd Salleh, S. Cheng, Y. Shi, “On the exploration and exploitation in popular swarm-based metaheuristic algorithms”, <i>Neural Comput. Appl.</i> 31 (2019) 7665–7683, <a href="https://doi.org/10.1007/s00521-018-3592-0">doi:10.1007/s00521-018-3592-0</a> · B. Morales-Castañeda, D. Zaldívar, E. Cuevas, F. Fausto, A. Rodríguez, “A better balance in metaheuristic algorithms: Does it exist?”, <i>Swarm Evol. Comput.</i> 54 (2020) 100671, <a href="https://doi.org/10.1016/j.swevo.2020.100671">doi:10.1016/j.swevo.2020.100671</a>.</p>
+      </div>
+    </section>
+
+    <!-- Runtime & anytime performance (IOHinspector-style) -->
+    <section id="perf" class="section lab-section an-section">
+      <div class="container lab-container">
+        <div class="lab-head">
+          <div>
+            <div class="eyebrow eyebrow-light">RUNTIME · ANYTIME · PORTFOLIO</div>
+            <h2>Performance Metrics &amp; Runtime Analysis</h2>
+            <p>Effectiveness, efficiency, robustness and scalability measures, and fifteen figures in the style of the IOHinspector gallery, computed from every run of the reference benchmark. Each run recorded the first evaluation at which its error fell below each of 21 targets from 10² to 10⁻⁸, and its best-so-far error on a log-spaced budget grid. The algorithm selection and the problem scope are those chosen in Performance Analytics above.</p>
+          </div>
+        </div>
+        <div class="an-controls">
+          <div class="an-ctrl-row">
+            <label class="fld inline"><span>Function</span><select id="pmFn"></select></label>
+            <label class="fld inline"><span>Dimension</span><select id="pmD"></select></label>
+            <label class="fld inline"><span>Target</span><select id="pmTarget"></select></label>
+            <label class="fld inline"><span>Algorithm A</span><select id="pmA"></select></label>
+            <label class="fld inline"><span>Algorithm B</span><select id="pmB"></select></label>
+          </div>
+          <p id="pmMeta" class="hd-meta"></p>
+        </div>
+        <div id="pmBody" class="an-grid">
+          <article class="an-card an-wide">
+            <header><h3>Performance metrics <small>click a column to sort · best value in bold</small></h3><div class="an-tools"><button type="button" class="tp-btn" id="pmCsv">Download CSV</button></div></header>
+            <div id="pmTable" class="pm-wrap"></div>
+            <details class="an-how" open><summary>How to read it</summary>
+              <p>The columns follow the split of performance measures into <b>effectiveness</b> (how good the solutions are) and <b>efficiency</b> (how fast and how cheaply they are found), with statistical comparison as the basis for conclusions, proposed by Halim, Ismail &amp; Das (2021); robustness and scalability are added as separate groups. Arrows give the direction of "better".</p>
+              <p><b>Mean rank</b>: rank of the median final error on each problem, averaged. <b>NOG</b>, normalised optimality gap: (f<sub>final</sub> − f*) / (f<sub>init</sub> − f*) per run, where f<sub>init</sub> is the best point of the initial population; the geometric mean over runs and problems. 10⁻³ means the gap closed by three orders of magnitude. <b>CVaR₉₀</b>: the mean of the worst 10 % of log₁₀ final errors on each problem (with 10 runs, the worst run), averaged over problems — a tail-risk measure that punishes an occasional failure that a mean hides. <b>P(success)</b>: share of runs that reach the target.</p>
+              <p><b>ERT</b>, expected running time (Hansen et al., COCO): total evaluations of all runs, with unsuccessful runs counted at the full budget, divided by the number of successful runs; shown in evaluations per dimension, as the median over problems, with the number of problems on which it is finite. <b>SP1</b>, success performance (CEC 2005): mean evaluations of the successful runs divided by the success rate. <b>PAR-10</b>: the mean runtime with each failed run counted at ten times the budget, here in units of the budget (10 = never solved). <b>AUC-ECDF</b>: the area under the runtime ECDF below, over all problems, runs and the 21 targets, on a log budget axis from 1 to 2000 × D; 1 would mean every target reached after one evaluation per dimension. <b>Time / run</b>: wall-clock time on the benchmark machine.</p>
+              <p><b>Rotation Δ</b>, robustness degradation: log₁₀ of the median error on the shifted and rotated functions minus that on the same functions shifted but not rotated (D = 10, the six rotatable functions: elliptic, Rosenbrock, Rastrigin, Ackley, Griewank, Lévy), averaged; positive values mean the algorithm relies on the coordinate axes. <b>Scaling exponent</b>: the least-squares slope k of log ERT against log D over D = 5, 10 and 30 (ERT ∝ D<sup>k</sup>), median over the functions on which the target is reached in at least two dimensions.</p>
+            </details>
+            <p class="an-read" id="pmTableRead"></p>
+          </article>
+
+          <article class="an-card">
+            <header><h3>Runtime ECDF <small>fixed-target, all problems in scope</small></h3></header>
+            <canvas id="pmECDF"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>For every (problem, run, target) triple the evaluation count at which the target was first reached is a "runtime". The curve is the empirical distribution of these runtimes, in evaluations per dimension: its height at a budget is the share of triples solved by then. Curves on the upper left are better. Unreached targets keep curves below 1. This is the standard aggregated plot of COCO and IOHprofiler, and its area is the AUC-ECDF column.</p></details>
+            <p class="an-read" id="pmECDFRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Fixed-budget convergence <small>median and interquartile range over runs</small></h3></header>
+            <canvas id="pmFB"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>Best-so-far error against evaluations, both on log axes, for the function and dimension selected above. The line is the median over runs and the band the 25–75 % range. Crossing lines show that the ranking depends on the budget: an algorithm that is best early may be overtaken later.</p></details>
+            <p class="an-read" id="pmFBRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>ERT against dimension <small>log–log, selected function and target</small></h3></header>
+            <canvas id="pmERTD"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>ERT at D = 5, 10 and 30. The dashed guides show linear and quadratic growth; a line parallel to "∝ D" scales linearly with dimension. Algorithms that never reach the target in a dimension have no point there, so a missing line means "not solved", not "fast". The slope is the scaling exponent of the table.</p></details>
+            <p class="an-read" id="pmERTDRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Target–budget heatmap <small>algorithm A, selected function</small></h3><div class="an-tools"><div class="seg" id="pmHeatSeg"><button type="button" data-v="alg" class="active">Algorithm A</button><button type="button" data-v="best">A minus best</button></div></div></header>
+            <canvas id="pmHeat"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>Rows are targets (tight at the bottom), columns budgets. Colour is the share of runs that reached the target within the budget: yellow = all runs, dark = none. "A minus best" subtracts, cell by cell, the best share among the selected algorithms: teal cells are where A is the best, pink where another algorithm gets further.</p></details>
+            <p class="an-read" id="pmHeatRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Pairwise Kolmogorov–Smirnov tests <small>final error distributions, selected function</small></h3></header>
+            <canvas id="pmKS"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>Each cell compares the final-error distributions of the row and column algorithms with a two-sample KS test. Grey cells: p ≥ 0.05, no detectable difference. Coloured cells: p &lt; 0.05, teal when the row algorithm has the lower median, pink when higher; darker = smaller p. With ten runs only large differences are detected, and many simultaneous tests produce some false positives.</p></details>
+            <p class="an-read" id="pmKSRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Win fractions <small>share of problems with the lower median error</small></h3></header>
+            <canvas id="pmWin"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>The number in a cell is the percentage of problems in scope on which the row algorithm's median final error is lower than the column algorithm's (ties count one half). Reading a row shows how an algorithm fares against each opponent; a mostly teal row is a strong algorithm. Unlike a mean rank, it shows head-to-head matchups and non-transitive cycles.</p></details>
+            <p class="an-read" id="pmWinRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Violin plots <small>final error, selected function</small></h3></header>
+            <canvas id="pmViolin"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>The outline is a kernel density estimate of the log₁₀ final errors, the white bar the median and the dots the individual runs. Two peaks mean that runs end in two distinct places, typically the global and a local optimum; a box plot would hide that.</p></details>
+            <p class="an-read" id="pmViolinRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Runtime histogram <small>evaluations to the selected target</small></h3></header>
+            <canvas id="pmRTH"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>How many runs needed how many evaluations to reach the target, on a log axis. Runs that never reached it are not in the histogram but are counted in the legend (successful / total). A narrow peak means predictable runtimes; a long right tail means occasional slow runs, which restarts could cut.</p></details>
+            <p class="an-read" id="pmRTHRead"></p>
+          </article>
+          <article class="an-card an-wide">
+            <header><h3>Empirical attainment function <small>single objective: budget × error level</small></h3><div class="an-tools"><div class="seg" id="pmEAFSeg"><button type="button" data-v="single" class="active">Algorithm A</button><button type="button" data-v="diff">A − B difference</button></div></div></header>
+            <canvas id="pmEAF"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>For each budget (x) and error level (y) the colour gives the share of runs whose best-so-far error is at or below that level by that budget. The white, yellow and pink lines are the 10 %, 50 % and 90 % attainment surfaces: what the best, the median and nine in ten runs achieve. A wide gap between them means strong dependence on the random seed. The difference view subtracts B's attainment from A's.</p></details>
+            <p class="an-read" id="pmEAFRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Shapley portfolio contribution <small>to the virtual best solver of the selection</small></h3></header>
+            <canvas id="pmShap"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>Imagine running the selected algorithms as a portfolio and keeping, for every problem and target, the fastest of them (the virtual best solver). Its quality is measured by its ECDF area. The Shapley value divides that area fairly among the members: the average gain from adding an algorithm over all orders in which the portfolio could be assembled (Monte-Carlo estimate over random orders). A high value marks an algorithm that solves things the others do not.</p></details>
+            <p class="an-read" id="pmShapRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Cumulative difference <small>ECDF of A minus ECDF of B with a 95 % band</small></h3></header>
+            <canvas id="pmCD2"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>The difference between the two empirical distribution functions of log final error on the selected function. Above zero at a level x means that more of A's runs end at or below x. The band is a simultaneous 95 % Dvoretzky–Kiefer–Wolfowitz band; only where it excludes zero is the difference supported by the data. This is a simpler relative of the cumulative-difference plot of Calvo et al.</p></details>
+            <p class="an-read" id="pmCD2Read"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Performance and data profiles <small>Dolan–Moré · Moré–Wild</small></h3><div class="an-tools"><div class="seg" id="pmProfSeg"><button type="button" data-v="perf" class="active">Performance profile</button><button type="button" data-v="data">Data profile</button></div></div></header>
+            <canvas id="pmProf"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p><b>Performance profile</b>: for every problem, each algorithm's ERT is divided by the best ERT on that problem; ρ(τ) is the share of problems on which the ratio is at most τ. ρ(1) is the share of problems on which the algorithm is fastest and the right end the share it solves. <b>Data profile</b>: the share of problems whose median run reaches the target within κ·(D + 1) evaluations, a budget measured in "simplex gradients", so that problems of different dimension can be pooled.</p></details>
+            <p class="an-read" id="pmProfRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Robustness to rotation <small>D = 10, rotated minus unrotated</small></h3></header>
+            <canvas id="pmRob"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>Each bar is the robustness degradation of the table: the change in log₁₀ median error when the same shifted functions are also rotated. Rotation mixes the variables, so an algorithm that moves one coordinate at a time, or copies coordinates between solutions, loses its advantage. Pink bars are algorithms that get worse under rotation; teal bars are unaffected or, by chance, slightly better.</p></details>
+            <p class="an-read" id="pmRobRead"></p>
+          </article>
+          <article class="an-card an-wide">
+            <header><h3>ECDF atlas <small>one runtime ECDF per function</small></h3></header>
+            <canvas id="pmAtlas"></canvas>
+            <p class="an-read" id="pmAtlasRead"></p>
+          </article>
+          <article class="an-card an-wide">
+            <header><h3>Extended function suite <small>25 further functions after the pyMetaheuristic list · D = 10</small></h3></header>
+            <canvas id="pmExt"></canvas>
+            <details class="an-how"><summary>How to read it</summary><p>Alpine 1, Bent Cigar, Discus, Dixon–Price, Egg Crate–Rosenbrock expanded (EGRR), HappyCat, HGBat, Katsuura, Pinter, Qing, Quintic, Ridge, Salomon, Schumer–Steiglitz, Schwefel 2.21 and 2.22, Sum of Powers, rotated ellipsoid, Step 2, Trid, Weierstrass, Whitley, Cosine Mixture, Csendes and Chung–Reynolds, each shifted, with a known optimum subtracted so that the error is f − f*, and rotated where the definition allows. Rows are sorted by mean rank over the 25 columns (right). Colour scales each column separately, so it shows relative standing, not absolute difficulty.</p></details>
+            <p class="an-read" id="pmExtRead"></p>
+          </article>
+        </div>
+        <p class="hd-note an-refs">Methods: A. H. Halim, I. Ismail, S. Das, “Performance assessment of the metaheuristic optimization algorithms: an exhaustive review”, <i>Artif. Intell. Rev.</i> 54 (2021) 2323–2409, <a href="https://doi.org/10.1007/s10462-020-09906-6">doi:10.1007/s10462-020-09906-6</a> · N. Hansen, A. Auger, D. Brockhoff, T. Tušar, “Anytime performance assessment in blackbox optimization benchmarking”, <i>IEEE Trans. Evol. Comput.</i> 26 (2022) 1293–1305, <a href="https://doi.org/10.1109/TEVC.2022.3210897">doi:10.1109/TEVC.2022.3210897</a> · E. D. Dolan, J. J. Moré, “Benchmarking optimization software with performance profiles”, <i>Math. Program.</i> 91 (2002) 201–213, <a href="https://doi.org/10.1007/s101070100263">doi:10.1007/s101070100263</a> · J. J. Moré, S. M. Wild, “Benchmarking derivative-free optimization algorithms”, <i>SIAM J. Optim.</i> 20 (2009) 172–191, <a href="https://doi.org/10.1137/080724083">doi:10.1137/080724083</a> · Figure types after the IOHinspector gallery (<a href="https://iohinspector.readthedocs.io/en/latest/guide/figures/">iohinspector.readthedocs.io</a>).</p>
+      </div>
+    </section>
+
+    <!-- Multi-objective evaluation -->
+    <section id="multiobjective" class="section lab-section an-section">
+      <div class="container lab-container">
+        <div class="lab-head">
+          <div>
+            <div class="eyebrow eyebrow-light">PARETO FRONTS · QUALITY INDICATORS</div>
+            <h2>Multi-objective Evaluation</h2>
+            <p>A separate panel, because multi-objective results are sets of trade-off solutions and need their own indicators. Three standard baselines — NSGA-II, MOEA/D and MOPSO — run on five ZDT problems (two objectives) and DTLZ1 and DTLZ2 (three objectives), 10 runs each. The catalogued single-objective algorithms are not applied here.</p>
+          </div>
+        </div>
+        <div class="an-controls">
+          <div class="an-ctrl-row">
+            <label class="fld inline"><span>Problem</span><select id="moProb"></select></label>
+            <label class="fld inline"><span>Attainment for</span><select id="moAlgo"></select></label>
+            <label class="fld inline"><span>Indicator</span><select id="moInd"></select></label>
+          </div>
+          <p id="moMeta" class="hd-meta"></p>
+        </div>
+        <div id="moBody" class="an-grid">
+          <article class="an-card an-wide">
+            <header><h3>Quality indicators <small>medians over runs · hover for the interquartile range</small></h3></header>
+            <div id="moTable" class="pm-wrap"></div>
+            <details class="an-how" open><summary>How to read it</summary>
+              <p><b>HV ↑</b>, hypervolume: the volume of objective space dominated by the front and bounded by the reference point (1.1, 1.1) for ZDT, (0.55, 0.55, 0.55) for DTLZ1 and (1.1, 1.1, 1.1) for DTLZ2; computed exactly. <b>HV / HV*</b> divides by the hypervolume of the true Pareto front. <b>IGD+ ↓</b>: mean distance from each point of a reference front to the nearest solution, counting only the amount by which the solution is worse in each objective, so it rewards convergence and coverage and is Pareto-compliant. <b>ε₊ ↓</b>, additive epsilon: the smallest amount by which the front must be shifted to weakly dominate every reference point — a worst-case measure. <b>R2 ↓</b>: the mean, over 101 (two objectives) or 91 (three) uniform weight vectors, of the best weighted Tchebycheff value of the front with the ideal point at the origin.</p>
+              <p><b>Spacing</b> (Schott): the standard deviation of nearest-neighbour distances; 0 means evenly spaced points, but a front collapsed to a few points is also "even", so read it with HV. <b>Δ* ↓</b>, generalized spread: combines the distances to the extreme points of the true front with the unevenness of the gaps (0 = ideal). <b>HV-AUC ↑</b>: the area under HV/HV* over the evaluation budget, divided by the budget: quality accumulated over the whole run. <b>Attainment uncertainty ↓</b>: the share of the box from the ideal point to the reference point that lies between the 10 % and 90 % attainment surfaces, i.e. attained by some runs but not by nearly all — the variability of the fronts across random seeds.</p>
+            </details>
+            <p class="an-read" id="moTableRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Pareto fronts <small>median-HV run of each algorithm</small></h3></header>
+            <canvas id="moFront"></canvas>
+            <p class="an-read" id="moFrontRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Hypervolume over the budget <small>HV / HV*, median and IQR</small></h3></header>
+            <canvas id="moHV"></canvas>
+            <p class="an-read" id="moHVRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Attainment surfaces <small>10 %, 50 %, 90 % over seeds</small></h3></header>
+            <canvas id="moEAF"></canvas>
+            <p class="an-read" id="moEAFRead"></p>
+          </article>
+          <article class="an-card">
+            <header><h3>Indicator distribution <small>box plot over runs</small></h3></header>
+            <canvas id="moBox"></canvas>
+            <p class="an-read" id="moBoxRead"></p>
+          </article>
+          <article class="an-card an-wide">
+            <header><h3>Rank summary <small>mean rank per indicator over all seven problems</small></h3></header>
+            <canvas id="moRanks"></canvas>
+            <p class="an-read" id="moRanksRead"></p>
+          </article>
+        </div>
+        <p class="hd-note an-refs">Problems: E. Zitzler, K. Deb, L. Thiele, <i>Evol. Comput.</i> 8 (2000) 173–195, <a href="https://doi.org/10.1162/106365600568202">doi:10.1162/106365600568202</a> · K. Deb, L. Thiele, M. Laumanns, E. Zitzler, in <i>Evolutionary Multiobjective Optimization</i>, Springer (2005) 105–145, <a href="https://doi.org/10.1007/1-84628-137-7_6">doi:10.1007/1-84628-137-7_6</a>. Baselines: NSGA-II, <a href="https://doi.org/10.1109/4235.996017">doi:10.1109/4235.996017</a> · MOEA/D, <a href="https://doi.org/10.1109/TEVC.2007.892759">doi:10.1109/TEVC.2007.892759</a> · MOPSO, <a href="https://doi.org/10.1109/TEVC.2004.826067">doi:10.1109/TEVC.2004.826067</a>. Indicators: IGD+, H. Ishibuchi et al., EMO 2015, <a href="https://doi.org/10.1007/978-3-319-15892-1_8">doi:10.1007/978-3-319-15892-1_8</a> · ε-indicator, E. Zitzler et al., <i>IEEE Trans. Evol. Comput.</i> 7 (2003) 117–132, <a href="https://doi.org/10.1109/TEVC.2003.810758">doi:10.1109/TEVC.2003.810758</a> · R2, D. Brockhoff, T. Wagner, H. Trautmann, GECCO 2012, <a href="https://doi.org/10.1145/2330163.2330230">doi:10.1145/2330163.2330230</a> · generalized spread, A. Zhou et al., CEC 2006, <a href="https://doi.org/10.1109/CEC.2006.1688406">doi:10.1109/CEC.2006.1688406</a> · attainment functions, V. Grunert da Fonseca, C. M. Fonseca, A. O. Hall, EMO 2001, <a href="https://doi.org/10.1007/3-540-44719-9_15">doi:10.1007/3-540-44719-9_15</a>.</p>
+      </div>
+    </section>
+
+    <!-- Operator Fingerprint Matrix -->
+    <section id="operator-matrix" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Mathematical Operator Fingerprint Matrix</h2>
+          <p>Compare algorithms by their actual mathematical operators rather than biological metaphors to identify shared search mechanisms and structural lineage.</p>
+        </div>
+        <div id="operatorMatrixWrap" class="table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>BioOpt Atlas</strong> — Illustrated Encyclopedia &amp; Benchmark Lab of Bio-Inspired Optimization Algorithms (recent 2024–2026 and classic insect-inspired).
+      </div>
+      <div>MIT Licensed · Open Academic Data (<code>data/algorithms.json</code> &amp; <code>references/bioopt_atlas.bib</code>)</div>
+    </div>
+  </footer>
+
+  <!-- Full Illustrated Article Modal -->
+  <div id="articleModal" class="article-modal" role="dialog" aria-modal="true" aria-label="Algorithm Article">
+    <div class="article-sheet">
+      <button type="button" id="closeArticleBtn" class="close-btn" aria-label="Close article">✕ Close</button>
+      <div id="articleBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/sim-engine.js"></script>
+  <script src="js/hd-results.js"></script>
+  <script src="js/lab-ui.js"></script>
+  <script src="js/hd-bench.js"></script>
+  <script src="js/sensitivity-results.js"></script>
+  <script src="js/hd-runs.js"></script>
+  <script src="js/hd-scale.js"></script>
+  <script src="js/hd-robust.js"></script>
+  <script src="js/hd-ext.js"></script>
+  <script src="js/mo-engine.js"></script>
+  <script src="js/mo-results.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/perf-panel.js"></script>
+  <script src="js/mo-panel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

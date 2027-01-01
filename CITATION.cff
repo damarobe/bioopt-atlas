@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use BioOpt Atlas in research or teaching, please cite it as below."
+title: "BioOpt Atlas: An Illustrated Encyclopedia & Simulation Laboratory of Bio-Inspired Optimization Algorithms"
+version: 2.2.0
+date-released: 2027-01-01
+license: MIT
+keywords:
+  - metaheuristics
+  - bio-inspired optimization
+  - swarm intelligence
+  - interactive simulation
+  - benchmark visualization
+authors:
+  - name: "BioOpt Atlas Contributors"

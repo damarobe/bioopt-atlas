@@ -1,0 +1,15 @@
+{
+  "name": "bioopt-atlas",
+  "version": "2.5.0",
+  "private": true,
+  "description": "Illustrated encyclopedia and benchmark laboratory of 2024–2026 bio-inspired optimization algorithms",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "update-golden": "UPDATE_GOLDEN=1 node --test --test-name-pattern=golden tests/engine.test.mjs",
+    "hd-benchmark": "node tools/hd-benchmark.mjs --dims 10,30 --runs 10 --factor 2000",
+    "sensitivity": "node tools/sensitivity.mjs --D 10 --grid 9 --runs 5 --factor 1000",
+    "serve": "python3 -m http.server 8000"
+  },
+  "engines": { "node": ">=18" }
+}
